@@ -1,0 +1,661 @@
+<html>
+        <head><title>Downloaded HTML</title></head>
+        <body>
+            <pre style="white-space: pre-wrap; word-wrap: break-word;"><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Aryan | Brothers Day · Eternal Bond</title>
+    <!-- Google Fonts for modern typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&family=Playfair+Display:ital,wght@0,400;0,600;1,500&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (free icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: none; /* custom cursor glow */
+        }
+
+        body {
+            background-color: #050a0a;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            color: #e0f2e9;
+        }
+
+        /* custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b1a1a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #0f0;
+            border-radius: 10px;
+            box-shadow: 0 0 6px #0f0;
+        }
+
+        /* glowing cursor effect */
+        .cursor-glow {
+            position: fixed;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: rgba(0, 255, 100, 0.5);
+            filter: blur(4px);
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: transform 0.08s linear;
+            box-shadow: 0 0 20px #0f0, 0 0 8px #0f0;
+        }
+
+        /* loading animation */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            z-index: 10000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            gap: 20px;
+            transition: opacity 1s ease, visibility 1s ease;
+        }
+        .loader-text {
+            font-size: 1.8rem;
+            letter-spacing: 6px;
+            font-weight: 700;
+            background: linear-gradient(45deg, #0f0, #9eff9e);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: pulseGlow 1.2s infinite;
+        }
+        .loader-spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid #1e3a2f;
+            border-top: 4px solid #0f0;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            box-shadow: 0 0 12px #0f0;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        @keyframes pulseGlow { 0% { opacity: 0.6; text-shadow: 0 0 0 #0f0; } 100% { opacity: 1; text-shadow: 0 0 12px #0f0; } }
+
+        /* particle canvas */
+        #particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* main content wrapper */
+        .main-content {
+            position: relative;
+            z-index: 2;
+            opacity: 0;
+            transition: opacity 1.2s ease;
+        }
+
+        /* section styles */
+        section {
+            padding: 80px 5%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: radial-gradient(circle at 30% 10%, #021a0c, #000000);
+            border-bottom: 2px solid rgba(0, 255, 100, 0.3);
+        }
+
+        .glass-card {
+            background: rgba(0, 20, 10, 0.55);
+            backdrop-filter: blur(12px);
+            border-radius: 48px;
+            border: 1px solid rgba(0, 255, 100, 0.4);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5), 0 0 20px rgba(0,255,100,0.2);
+            padding: 2rem;
+        }
+
+        /* polaroid frame animation */
+        .polaroid-frame {
+            background: #111811;
+            padding: 12px 12px 25px 12px;
+            border-radius: 16px;
+            box-shadow: 0 25px 35px -12px black, 0 0 0 2px #0f0, 0 0 0 5px #0a2b1a;
+            transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1), box-shadow 0.3s;
+            max-width: 260px;
+            margin: 0 auto;
+        }
+        .polaroid-frame:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 0 28px #0f0, 0 25px 30px -10px black;
+        }
+        .polaroid-frame img {
+            width: 100%;
+            border-radius: 12px;
+            display: block;
+            background: #1f2a1f;
+        }
+        .polaroid-caption {
+            margin-top: 14px;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            color: #bfffc4;
+            letter-spacing: 1px;
+        }
+
+        /* animated text */
+        .glow-text {
+            font-size: clamp(2rem, 6vw, 4rem);
+            font-weight: 800;
+            background: linear-gradient(135deg, #d4ffb0, #0f0);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 5px rgba(0,255,0,0.3);
+        }
+
+        .btn-neon {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 14px 38px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            border-radius: 60px;
+            background: rgba(0,0,0,0.7);
+            border: 2px solid #0f0;
+            color: #0f0;
+            letter-spacing: 1.5px;
+            box-shadow: 0 0 12px rgba(0,255,0,0.6);
+            transition: all 0.25s;
+            backdrop-filter: blur(4px);
+            cursor: pointer;
+        }
+        .btn-neon:hover {
+            background: #0f0;
+            color: #000;
+            box-shadow: 0 0 28px #0f0;
+            transform: scale(1.05);
+        }
+
+        /* scrapbook cards section */
+        .scrapbook {
+            background: #030b07;
+            background-image: radial-gradient(circle at 10% 20%, #0a2f1a 0.5px, transparent 0.5px);
+            background-size: 20px 20px;
+        }
+        .typewriter-line {
+            font-size: 1.3rem;
+            border-right: 2px solid #0f0;
+            white-space: nowrap;
+            overflow: hidden;
+            width: 0;
+            animation: typing 3s steps(30, end) forwards, blinkCursor 0.7s infinite;
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+        @keyframes blinkCursor {
+            0%,100%{ border-color: #0f0; } 50%{ border-color: transparent; }
+        }
+        .sticker-pack i {
+            font-size: 2rem;
+            margin: 0 12px;
+            filter: drop-shadow(0 0 6px #0f0);
+            animation: floatSticker 3s infinite alternate;
+        }
+        @keyframes floatSticker {
+            0% { transform: translateY(0px); }
+            100% { transform: translateY(-12px); }
+        }
+
+        /* memory timeline */
+        .timeline-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+            margin-top: 3rem;
+        }
+        .memory-card {
+            background: rgba(10, 25, 16, 0.7);
+            backdrop-filter: blur(12px);
+            border-radius: 32px;
+            padding: 1.8rem;
+            width: 280px;
+            border: 1px solid #0f0;
+            box-shadow: 0 10px 20px -8px rgba(0,0,0,0.6), 0 0 8px rgba(0,255,0,0.3);
+            transition: all 0.4s ease;
+            text-align: center;
+        }
+        .memory-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            border-color: #b5ffb5;
+            box-shadow: 0 0 28px #0f0;
+        }
+        .memory-icon {
+            font-size: 3rem;
+            color: #0f0;
+            margin-bottom: 1rem;
+        }
+
+        /* ending section */
+        .ending {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            background: radial-gradient(ellipse at center, #021007, #000000);
+            text-align: center;
+        }
+        .heartbeat {
+            animation: heartbeatGlow 1.4s ease infinite;
+            font-size: 5rem;
+            text-shadow: 0 0 20px #0f0;
+        }
+        @keyframes heartbeatGlow {
+            0% { transform: scale(1); text-shadow: 0 0 0 #0f0; opacity: 0.9; }
+            50% { transform: scale(1.2); text-shadow: 0 0 32px #0f0, 0 0 12px #0f0; opacity: 1; }
+            100% { transform: scale(1); text-shadow: 0 0 8px #0f0; }
+        }
+
+        /* floating hearts */
+        .floating-heart {
+            position: absolute;
+            font-size: 1.4rem;
+            pointer-events: none;
+            animation: floatUp 7s linear forwards;
+            z-index: 5;
+            color: #0f0;
+            opacity: 0.7;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0.6); opacity: 0.9; }
+            100% { transform: translateY(-120vh) scale(1.2); opacity: 0; }
+        }
+
+        /* responsive */
+        @media (max-width: 780px) {
+            section { padding: 60px 5%; }
+            .typewriter-line { white-space: normal; font-size: 1rem; border-right: none; animation: none; width: 100%; }
+            .memory-card { width: 100%; max-width: 320px; }
+        }
+        .wave-bottom {
+            background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 1200 120" xmlns="http://www.w3.org/2000/svg"><path d="M0,64L80,69C160,75,320,85,480,80C640,75,800,53,960,48C1120,43,1280,53,1360,58L1440,64L1440,120L1360,120C1280,120,1120,120,960,120C800,120,640,120,480,120C320,120,160,120,80,120L0,120Z" fill="%2300ff6633"/></svg>') no-repeat bottom;
+            background-size: cover;
+            height: 70px;
+        }
+        .polaroid-emojis {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="loader" id="loader">
+    <div class="loader-spinner"></div>
+    <div class="loader-text">BROTHERS FOREVER</div>
+    <div style="color:#0f0">Aryan & You</div>
+</div>
+
+<div class="cursor-glow" id="cursorGlow"></div>
+<canvas id="particles-canvas"></canvas>
+
+<div class="main-content" id="mainContent">
+    <!-- Hero Section : polaroid + emotional brother vibe -->
+    <section class="hero">
+        <div class="glass-card" style="max-width: 800px; width: 100%;">
+            <div class="polaroid-frame" style="background: #0f1712;">
+                <div style="width:100%; height:180px; background: linear-gradient(145deg, #1f3a2a, #0b2318); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 3rem;">
+                    👬✨
+                </div>
+                <div class="polaroid-caption">two brothers, one soul</div>
+            </div>
+            <h1 class="glow-text" style="margin-top: 2rem;">He is everything for me.</h1>
+            <p style="font-size: 1.9rem; font-weight: 600; margin: 1rem 0; letter-spacing: 1px;">My Brother <span style="color:#0f0; text-shadow:0 0 8px #0f0;">Aryan</span> 💚</p>
+            <button id="bestBrotherBtn" class="btn-neon">Best Brother Ever <i class="fas fa-crown"></i></button>
+        </div>
+    </section>
+
+    <!-- Section 2: Importance of Brother - scrapbook style -->
+    <section class="scrapbook">
+        <div style="text-align: center; margin-bottom: 3rem;">
+            <h2 style="font-size: 2.5rem; font-weight: 800; background: linear-gradient(45deg,#0f0,#b0ffb0); -webkit-background-clip:text; background-clip:text; color:transparent;">Importance of a Brother</h2>
+            <div class="sticker-pack" style="margin: 20px 0;">
+                <i class="fas fa-star"></i><i class="fas fa-ribbon"></i><i class="fas fa-gift"></i><i class="fas fa-hand-fist"></i>
+            </div>
+        </div>
+        <div style="max-width: 700px; margin: 0 auto; background: rgba(0,0,0,0.6); border-radius: 48px; padding: 2rem; backdrop-filter: blur(12px); border-left: 3px solid #0f0;">
+            <div class="typewriter-line">💚 “A brother is a protector.”</div>
+            <div class="typewriter-line" style="animation-delay: 0.8s; animation-fill-mode: forwards; visibility: hidden; animation: typing 3s steps(30, end) forwards 0.8s;">🤝 “A brother is a best friend.”</div>
+            <div class="typewriter-line" style="animation-delay: 1.6s; animation-fill-mode: forwards; visibility: hidden; animation: typing 3s steps(30, end) forwards 1.6s;">🏡 “A brother is family, forever.”</div>
+            <div class="typewriter-line" style="animation-delay: 2.4s; animation-fill-mode: forwards; visibility: hidden; animation: typing 3s steps(30, end) forwards 2.4s;">🌊 “He stays beside you in every situation.”</div>
+        </div>
+        <div class="wave-bottom" style="margin-top: 3rem;"></div>
+        <div style="display: flex; justify-content: center; gap: 25px; margin-top: 30px; flex-wrap: wrap;">
+            <i class="fas fa-heart" style="color:#0f0; font-size: 1.8rem; filter:drop-shadow(0 0 5px #0f0);"></i>
+            <i class="fas fa-hand-peace" style="color:#0f0; font-size: 1.8rem;"></i>
+            <i class="fas fa-infinity" style="color:#0f0; font-size: 1.8rem;"></i>
+        </div>
+    </section>
+
+    <!-- Section 3: Memory Timeline -->
+    <section style="background: #000b05;">
+        <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 20px;">✨ Memory Lane ✨</h2>
+        <p style="text-align: center; color: #b0ffb0;">moments that shaped our bond</p>
+        <div class="timeline-grid">
+            <div class="memory-card" data-aos="fade-up">
+                <div class="memory-icon"><i class="fas fa-gamepad"></i></div>
+                <h3>Childhood Wars</h3>
+                <p>Countless video game battles & late night laughs.</p>
+            </div>
+            <div class="memory-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="memory-icon"><i class="fas fa-shield-alt"></i></div>
+                <h3>My Protector</h3>
+                <p>Always had my back, no questions asked.</p>
+            </div>
+            <div class="memory-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="memory-icon"><i class="fas fa-road"></i></div>
+                <h3>Endless Journeys</h3>
+                <p>From bike rides to life goals - together.</p>
+            </div>
+            <div class="memory-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="memory-icon"><i class="fas fa-camera-retro"></i></div>
+                <h3>Polaroid memories</h3>
+                <p>Every photo tells a story of brotherhood.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Emotional Ending -->
+    <section class="ending">
+        <div class="heartbeat">
+            💚
+        </div>
+        <h1 style="font-size: clamp(2rem, 8vw, 3.8rem); font-weight: 800; margin: 20px 0; text-align: center;">Happy Brothers Day <span style="color:#0f0;">Aryan</span> 💚</h1>
+        <p style="max-width: 500px; font-size: 1.2rem; margin-bottom: 30px;">Forever grateful to call you my brother. You are my strength, my laughter, my home.</p>
+        <div style="display: flex; gap: 20px; flex-wrap: wrap; justify-content: center;">
+            <i class="fas fa-infinity" style="font-size: 2rem; color:#0f0;"></i>
+            <i class="fas fa-heart" style="font-size: 2rem; color:#0f0; animation: heartbeatGlow 1.4s infinite;"></i>
+        </div>
+    </section>
+</div>
+
+<script>
+    // ---------- LOADER + FADE IN ----------
+    window.addEventListener('load', () => {
+        const loader = document.getElementById('loader');
+        const main = document.getElementById('mainContent');
+        setTimeout(() => {
+            loader.style.opacity = '0';
+            loader.style.visibility = 'hidden';
+            main.style.opacity = '1';
+        }, 1400);
+        startParticleSystem();
+        generateFloatingHearts();
+        startBackgroundMusicOption();
+    });
+
+    // Background Music (optional, user triggered by any interaction / auto with fallback)
+    let bgMusic = null;
+    function startBackgroundMusicOption() {
+        // Create audio but only play on first user click/tap (autoplay policy)
+        bgMusic = new Audio('https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3');
+        bgMusic.loop = true;
+        bgMusic.volume = 0.25;
+        // browser autoplay block -> add user interaction handler
+        const playMusicOnInteraction = () => {
+            if (bgMusic && bgMusic.paused) {
+                bgMusic.play().catch(e => console.log("Audio play blocked, but music optional"));
+            }
+            document.removeEventListener('click', playMusicOnInteraction);
+            document.removeEventListener('touchstart', playMusicOnInteraction);
+        };
+        document.addEventListener('click', playMusicOnInteraction);
+        document.addEventListener('touchstart', playMusicOnInteraction);
+        // optional visual music icon subtle
+        const musicHint = document.createElement('div');
+        musicHint.innerHTML = '<i class="fas fa-music"></i>';
+        musicHint.style.position = 'fixed';
+        musicHint.style.bottom = '20px';
+        musicHint.style.right = '20px';
+        musicHint.style.zIndex = '999';
+        musicHint.style.background = 'rgba(0,0,0,0.6)';
+        musicHint.style.padding = '10px';
+        musicHint.style.borderRadius = '50%';
+        musicHint.style.color = '#0f0';
+        musicHint.style.border = '1px solid #0f0';
+        musicHint.style.cursor = 'pointer';
+        musicHint.style.fontSize = '1.2rem';
+        musicHint.style.backdropFilter = 'blur(4px)';
+        document.body.appendChild(musicHint);
+        musicHint.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (bgMusic) {
+                if (bgMusic.paused) bgMusic.play().catch(e=>null);
+                else bgMusic.pause();
+            }
+        });
+    }
+
+    // ---- CURSOR GLOW EFFECT ----
+    const cursor = document.getElementById('cursorGlow');
+    document.addEventListener('mousemove', (e) => {
+        cursor.style.left = e.clientX + 'px';
+        cursor.style.top = e.clientY + 'px';
+    });
+    document.addEventListener('mouseleave', () => {
+        cursor.style.opacity = '0';
+    });
+    document.addEventListener('mouseenter', () => {
+        cursor.style.opacity = '1';
+    });
+
+    // ---- PARTICLES (neon green floating) ----
+    function startParticleSystem() {
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+        let width = window.innerWidth, height = window.innerHeight;
+        let particles = [];
+        const PARTICLE_COUNT = 100;
+        function resizeCanvas() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = width;
+            canvas.height = height;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.size = Math.random() * 3 + 1;
+                this.speedX = (Math.random() - 0.5) * 0.5;
+                this.speedY = (Math.random() - 0.5) * 0.3 + 0.2;
+                this.color = `rgba(80, 255, 100, ${Math.random() * 0.5 + 0.2})`;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.y > height) this.y = 0;
+                if (this.x < 0) this.x = width;
+                if (this.x > width) this.x = 0;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.shadowBlur = 8;
+                ctx.shadowColor = "#0f0";
+                ctx.fill();
+                ctx.shadowBlur = 0;
+            }
+        }
+
+        for (let i = 0; i < PARTICLE_COUNT; i++) particles.push(new Particle());
+        function animateParticles() {
+            ctx.clearRect(0, 0, width, height);
+            for (let p of particles) {
+                p.update();
+                p.draw();
+            }
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+    }
+
+    // Floating hearts generator
+    function generateFloatingHearts() {
+        setInterval(() => {
+            const heart = document.createElement('div');
+            heart.classList.add('floating-heart');
+            heart.innerHTML = '<i class="fas fa-heart"></i>';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.bottom = '-20px';
+            heart.style.position = 'fixed';
+            heart.style.fontSize = 1 + Math.random() * 1.2 + 'rem';
+            document.body.appendChild(heart);
+            setTimeout(() => { if(heart && heart.remove) heart.remove(); }, 7000);
+        }, 1800);
+    }
+
+    // Button click interactive alert + extra effect
+    document.getElementById('bestBrotherBtn')?.addEventListener('click', () => {
+        alert('💚 Aryan is the Best Brother Ever! 💚');
+        // ripple effect
+        const btn = document.getElementById('bestBrotherBtn');
+        btn.style.transform = 'scale(0.95)';
+        setTimeout(() => btn.style.transform = '', 150);
+    });
+
+    // Simple Intersection Observer (smooth scroll animation)
+    const cards = document.querySelectorAll('.memory-card');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0px)';
+                entry.target.style.transition = 'all 0.6s cubic-bezier(0.2,0.9,0.4,1.1)';
+            }
+        });
+    }, { threshold: 0.3 });
+    cards.forEach(card => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(35px)';
+        observer.observe(card);
+    });
+
+    // parallax effect on hero (simple)
+    window.addEventListener('scroll', () => {
+        const scrolled = window.scrollY;
+        const hero = document.querySelector('.hero');
+        if(hero) {
+            hero.style.backgroundPositionY = scrolled * 0.2 + 'px';
+        }
+    });
+
+    // neon animated border additional effect on memory cards dynamic
+    const styleInject = document.createElement('style');
+    styleInject.textContent = `
+        .memory-card {
+            animation: borderPulse 3s infinite alternate;
+        }
+        @keyframes borderPulse {
+            0% { border-color: #0f0; box-shadow: 0 0 6px rgba(0,255,0,0.4); }
+            100% { border-color: #b3ffb3; box-shadow: 0 0 20px rgba(0,255,0,0.7); }
+        }
+        .glass-card {
+            animation: softGlow 4s infinite alternate;
+        }
+        @keyframes softGlow {
+            0% { box-shadow: 0 0 10px rgba(0,255,0,0.2); border-color: rgba(0,255,0,0.5);}
+            100% { box-shadow: 0 0 30px rgba(0,255,0,0.5); border-color: #0f0;}
+        }
+    `;
+    document.head.appendChild(styleInject);
+    
+    // Additional Polaroid Style intro animated replica of template 1 (already present)
+    // Also add scrapbook sticker effects
+    const stickers = document.querySelectorAll('.sticker-pack i');
+    stickers.forEach((stick, idx) => {
+        stick.style.animationDelay = idx * 0.2 + 's';
+        stick.style.animation = 'floatSticker 2.5s infinite alternate';
+    });
+    
+    // Typewriter fix for responsive: if mobile we show full lines
+    if(window.innerWidth < 780) {
+        const typeLines = document.querySelectorAll('.typewriter-line');
+        typeLines.forEach(line => {
+            line.style.whiteSpace = 'normal';
+            line.style.width = '100%';
+            line.style.borderRight = 'none';
+            line.style.animation = 'none';
+            line.style.opacity = '1';
+            line.style.visibility = 'visible';
+        });
+    } else {
+        // ensure hidden lines reveal properly
+        const delayedLines = document.querySelectorAll('.typewriter-line');
+        delayedLines.forEach((line, idx) => {
+            if(idx > 0) line.style.visibility = 'visible';
+        });
+    }
+
+    // produce extra floating particles animated by css
+    setInterval(() => {
+        if(Math.random() > 0.7) {
+            let glowSpan = document.createElement('div');
+            glowSpan.style.position = 'fixed';
+            glowSpan.style.left = Math.random() * 100 + '%';
+            glowSpan.style.top = Math.random() * 100 + '%';
+            glowSpan.style.width = '4px';
+            glowSpan.style.height = '4px';
+            glowSpan.style.background = '#0f0';
+            glowSpan.style.borderRadius = '50%';
+            glowSpan.style.filter = 'blur(2px)';
+            glowSpan.style.zIndex = '999';
+            glowSpan.style.pointerEvents = 'none';
+            document.body.appendChild(glowSpan);
+            setTimeout(() => glowSpan.remove(), 800);
+        }
+    }, 400);
+    
+    // prevent cursor glow on touch devices flicker
+    if('ontouchstart' in window) {
+        document.getElementById('cursorGlow').style.display = 'none';
+    }
+</script>
+</body>
+</html></pre>
+        </body>
+    </html>
